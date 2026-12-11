@@ -25,7 +25,7 @@ export default function ServicesSection() {
                   <Image
                     src={service.image}
                     alt={service.title}
-                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.05]"
+                    className="h-full w-full object-cover transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
                     fittingType="fill"
                   />
                 </div>

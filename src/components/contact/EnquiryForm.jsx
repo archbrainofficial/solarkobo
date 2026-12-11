@@ -13,6 +13,19 @@ const empty = {
   message: "",
 };
 
+const submitErrorMessages = {
+  ENQUIRY_BACKEND_NOT_CONFIGURED:
+    "Our enquiry service is not set up yet. Please call or email us directly.",
+  ENQUIRY_RATE_LIMITED:
+    "We have received several enquiries from this connection. Please wait a while and try again.",
+  ENQUIRY_RATE_LIMIT_UNAVAILABLE:
+    "We could not verify your request just now. Please try again shortly.",
+  ENQUIRY_BACKEND_UNAVAILABLE:
+    "Our enquiry service is temporarily unavailable. Please try again shortly.",
+  ENQUIRY_SUBMISSION_FAILED:
+    "We could not save your enquiry. Please try again or contact us directly.",
+};
+
 export default function EnquiryForm({ defaultMessage = "", source = "contact" }) {
   const send = useServerFn(createEnquiry);
   const [values, setValues] = useState({ ...empty, message: defaultMessage });
@@ -32,11 +45,15 @@ export default function EnquiryForm({ defaultMessage = "", source = "contact" })
     setError("");
     setStatus("sending");
     try {
-      await send({ data: { ...values, source } });
+      const result = await send({ data: { ...values, source } });
+      if (!result?.id) throw new Error("ENQUIRY_SUBMISSION_FAILED");
       setStatus("sent");
     } catch (submitError) {
       setStatus("error");
-      setError("Something went wrong sending your message. Please try again.");
+      setError(
+        submitErrorMessages[submitError?.message] ??
+          "Please check your details and try again.",
+      );
     }
   };
 
@@ -83,6 +100,7 @@ export default function EnquiryForm({ defaultMessage = "", source = "contact" })
             onChange={update("full_name")}
             placeholder="Chidi Okonkwo"
             autoComplete="name"
+            maxLength={120}
           />
         </label>
         <label className="block">
@@ -96,6 +114,7 @@ export default function EnquiryForm({ defaultMessage = "", source = "contact" })
             placeholder="0803 000 0000"
             inputMode="tel"
             autoComplete="tel"
+            maxLength={40}
           />
         </label>
         <label className="block">
@@ -109,6 +128,7 @@ export default function EnquiryForm({ defaultMessage = "", source = "contact" })
             placeholder="you@example.com"
             inputMode="email"
             autoComplete="email"
+            maxLength={160}
           />
         </label>
         <label className="block">
@@ -150,6 +170,7 @@ export default function EnquiryForm({ defaultMessage = "", source = "contact" })
             value={values.message}
             onChange={update("message")}
             placeholder="Three bedrooms, fridge, freezer, two air conditioners, fans and lights. Generator runs about six hours a day."
+            maxLength={2000}
           />
         </label>
       </div>

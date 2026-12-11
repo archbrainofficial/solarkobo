@@ -42,7 +42,7 @@ export default function GalleryRail() {
               <Image
                 src={item.image}
                 alt={item.title}
-                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                className="h-full w-full object-cover transition-transform duration-1200 ease-out group-hover:scale-[1.04]"
                 fittingType="fill"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />

@@ -38,7 +38,7 @@ function Installations() {
                   <Image
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
+                    className="h-full w-full object-cover transition-transform duration-1200 ease-out group-hover:scale-[1.05]"
                     fittingType="fill"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/20 to-transparent" />

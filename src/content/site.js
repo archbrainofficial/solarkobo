@@ -1,18 +1,13 @@
 export const IMAGES = {
-  hero: "https://media.base44.com/images/public/6b198efacfd931f22860b5da/bc201895601bf8ca9285a681db1879d4_generated_image.png",
-  install:
-    "https://media.base44.com/images/public/6b198efacfd931f22860b5da/a256da488158ff101b6044dbaed54792_generated_image.png",
-  battery:
-    "https://media.base44.com/images/public/6b198efacfd931f22860b5da/fb51845499b708225131d4503ddfca2a_generated_image.png",
-  pump: "https://media.base44.com/images/public/6b198efacfd931f22860b5da/8553c5a04b36ffbd54693f533ca08587_generated_image.png",
-  rooftop:
-    "https://media.base44.com/images/public/6b198efacfd931f22860b5da/02b14707c4b767dd440fb6238d1b60b4_generated_image.png",
-  street:
-    "https://media.base44.com/images/public/6b198efacfd931f22860b5da/a1d24af4f377a7b4fde4faa71e2936ee_generated_image.png",
+  hero: "/images/solarkobo/hero.png",
+  install: "/images/solarkobo/install.png",
+  battery: "/images/solarkobo/battery.png",
+  pump: "/images/solarkobo/pump.png",
+  rooftop: "/images/solarkobo/rooftop.png",
+  street: "/images/solarkobo/street.png",
 };
 
-export const LOGO =
-  "https://base44.app/api/apps/6b198efacfd931f22860b5da/files/mp/public/6b198efacfd931f22860b5da/17e42cfc00b1259dbec7ef5d2029e7e9_solarkobo-logo.png";
+export const LOGO = "/images/solarkobo/solarkobo-logo.png";
 
 export const CONTACT = {
   salesEmail: "sales@solarkobo.com",

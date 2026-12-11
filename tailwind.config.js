@@ -74,6 +74,10 @@ export default {
   			display: ['var(--font-display)'],
   			mono: ['var(--font-mono)']
   		},
+      transitionDuration: {
+        1200: '1.2s',
+        1400: '1.4s'
+      },
   		keyframes: {
   			'accordion-down': {
   				from: {
